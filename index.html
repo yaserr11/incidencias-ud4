@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de incidencias · IES Camp de Morvedre</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+
+
+
+  <header>
+    <h1>Registro de incidencias</h1>
+    <p>Avisa de cualquier avería en aulas, equipos o instalaciones.</p>
+  </header>
+<div class="principal">
+  <main>
+    <p>Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
+
+    <form id="form-incidencia">
+
+        <label for="nombre">Nombre y apellidos<span class="obligatorio">*</span></label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="email">Correo electrónico <span class="obligatorio">*</span></label>
+        <input type="email" name="email" id="email" required>
+
+        <label for="ubicacion">Ubicación (aula o espacio) <span class="obligatorio">*</span></label>
+        <select id="ubicacion" name="ubicacion" required>
+            <option value="">Elige un aula o espacio…</option>
+            <option value="1">Aula 1</option>
+            <option value="2">Aula 2</option>
+            <option value="3">Aula 3</option>
+        </select> 
+
+    <fieldset class="column">
+        <legend>Tipo de incidencia <span class="obligatorio">*</span></legend>
+
+        <input type="radio" name="tipo" id="hardware" value="hardware" required>
+        <label for="hardware">hardware</label>
+
+        <input type="radio" name="tipo" id="software" value="software">
+        <label for="software">software</label>
+
+        <input type="radio" id="red" name="tipo" value="red">
+        <label for="red">red</label>
+
+        <input type="radio" id="mobiliario" name="tipo" value="mobiliario">
+        <label for="mobiliario">mobiliario</label>
+
+        <input type="radio" id="otro" name="tipo" value="otro">
+        <label for="otro">otro</label>
+
+    </fieldset>
+
+    <label for="inventario">Nº de inventario (opcional)</label>
+    <input type="text" id="inventario" name="inventario">
+
+    <fieldset class="column">
+        <legend>Prioridad <span class="obligatorio">*</span></legend>
+        <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
+        <label for="prio-baja">Baja</label>
+        <input type="radio" id="prio-media" name="prioridad" value="media">
+        <label for="prio-media">Media</label>
+        <input type="radio" id="prio-alta" name="prioridad" value="alta">
+        <label for="prio-alta">Alta</label>
+    </fieldset> 
+
+    <label for="fecha">Fecha en que se detectó<span class="obligatorio">*</span></label>
+    <input type="date" id="fecha" name="fecha" required>
+
+    <label for="descripcion">Descripcion<span class="obligatorio">*</span></label>
+    <textarea id="descripcion" name="descripcion" minlength="20" required></textarea>
+
+    <div class="botones">
+        <button type="submit" class="btn btn-principal">Enviar incidencia</button>
+        <button type="reset" class="btn btn-secundario">Limpiar</button>
+    </div>
+
+
+    </form>
+  </main>
+
+</div>
+
+
+</body>
+</html>
