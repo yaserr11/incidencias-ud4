@@ -64,11 +64,26 @@ input:not([type="radio"]), select, textarea{  /* aqui el input para no tocar los
 }
 
 
-fieldset{
-    display: flex;
-    flex-wrap: wrap;
-
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid #999;
+  border-radius: 6px;
+  padding: 0.75rem;
 }
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.opcion label { display: inline; flex: 1; margin: 0; cursor: pointer; }
+.opcion:has(input:checked) { border-color: #0b4f8a; background: #eaf2fb; }
 .btn {
   font: inherit;
   font-weight: 600;

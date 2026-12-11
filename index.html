@@ -12,90 +12,114 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "znspbipwgc");
-</script>
+  </script>
 </head>
 <body>
 
-
-
   <header>
     <h1>Registro de incidencias</h1>
-    <p>Avisa de cualquier avería en aulas, equipos o instalaciones.</p>
+    <p>Avisa de cualquier avería en aulas, equipos o instalaciones. Tardarás unos 2 minutos.</p>
   </header>
+
 <div class="principal">
   <main>
     <p>Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
 
     <form id="form-incidencia">
 
-        <label for="nombre">Nombre y apellidos<span class="obligatorio">*</span></label>
-        <input type="text" id="nombre" name="nombre" required>
+      <div class="campo">
+        <label for="nombre">Nombre y apellidos <span class="obligatorio">*</span></label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+      </div>
 
+      <div class="campo">
         <label for="email">Correo electrónico <span class="obligatorio">*</span></label>
-        <input type="email" name="email" id="email" required>
+        <p class="ayuda" id="ayuda-email">Ejemplo: nombre@centro.es</p>
+        <input type="email" name="email" id="email" autocomplete="email" aria-describedby="ayuda-email" required>
+      </div>
 
+      <div class="campo">
         <label for="ubicacion">Ubicación (aula o espacio) <span class="obligatorio">*</span></label>
         <select id="ubicacion" name="ubicacion" required>
-            <option value="">Elige un aula o espacio…</option>
-            <option value="1">Aula 1</option>
-            <option value="2">Aula 2</option>
-            <option value="3">Aula 3</option>
-            <option value="2.14">Aula 2.14</option>
-            <option value="informatica">Aula de informática</option>
-            <option value="biblioteca">Biblioteca</option>
-          
-        </select> 
+          <option value="">Elige un aula o espacio…</option>
+          <option value="1">Aula 1</option>
+          <option value="2">Aula 2</option>
+          <option value="3">Aula 3</option>
+          <option value="2.14">Aula 2.14</option>
+          <option value="informatica">Aula de informática</option>
+          <option value="biblioteca">Biblioteca</option>
+          <option value="otro">Otro espacio</option>
+        </select>
+      </div>
 
-    <fieldset class="column">
+      <fieldset class="column">
         <legend>Tipo de incidencia <span class="obligatorio">*</span></legend>
 
-        <input type="radio" name="tipo" id="hardware" value="hardware" required>
-        <label for="hardware">hardware</label>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="hardware" value="hardware" required>
+          <label for="hardware">Hardware</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="software" value="software">
+          <label for="software">Software</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="red" value="red">
+          <label for="red">Red</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="mobiliario" value="mobiliario">
+          <label for="mobiliario">Mobiliario</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="otro" value="otro">
+          <label for="otro">Otro</label>
+        </div>
+      </fieldset>
 
-        <input type="radio" name="tipo" id="software" value="software">
-        <label for="software">software</label>
+      <div class="campo">
+        <label for="inventario">Nº de inventario (opcional)</label>
+        <p class="ayuda" id="ayuda-inventario">Está en la pegatina del equipo. Ejemplo: INF-0234</p>
+        <input type="text" id="inventario" name="inventario" aria-describedby="ayuda-inventario">
+      </div>
 
-        <input type="radio" id="red" name="tipo" value="red">
-        <label for="red">red</label>
-
-        <input type="radio" id="mobiliario" name="tipo" value="mobiliario">
-        <label for="mobiliario">mobiliario</label>
-
-        <input type="radio" id="otro" name="tipo" value="otro">
-        <label for="otro">otro</label>
-
-    </fieldset>
-
-    <label for="inventario">Nº de inventario (opcional)</label>
-    <input type="text" id="inventario" name="inventario">
-
-    <fieldset class="column">
+      <fieldset class="column">
         <legend>Prioridad <span class="obligatorio">*</span></legend>
-        <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
-        <label for="prio-baja">Baja</label>
-        <input type="radio" id="prio-media" name="prioridad" value="media">
-        <label for="prio-media">Media</label>
-        <input type="radio" id="prio-alta" name="prioridad" value="alta">
-        <label for="prio-alta">Alta</label>
-    </fieldset> 
 
-    <label for="fecha">Fecha en que se detectó<span class="obligatorio">*</span></label>
-    <input type="date" id="fecha" name="fecha" required>
+        <div class="opcion">
+          <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
+          <label for="prio-baja">Baja</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" id="prio-media" name="prioridad" value="media">
+          <label for="prio-media">Media</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" id="prio-alta" name="prioridad" value="alta">
+          <label for="prio-alta">Alta</label>
+        </div>
+      </fieldset>
 
-    <label for="descripcion">Descripcion<span class="obligatorio">*</span></label>
-    <textarea id="descripcion" name="descripcion" minlength="20" required></textarea>
+      <div class="campo">
+        <label for="fecha">Fecha en que se detectó <span class="obligatorio">*</span></label>
+        <p class="ayuda" id="ayuda-fecha">Día en que viste la avería. No puede ser posterior a hoy.</p>
+        <input type="date" id="fecha" name="fecha" aria-describedby="ayuda-fecha" required>
+      </div>
 
-    <div class="botones">
+      <div class="campo">
+        <label for="descripcion">Descripción <span class="obligatorio">*</span></label>
+        <p class="ayuda" id="ayuda-descripcion">Explica qué pasa y desde cuándo. Mínimo 20 caracteres.</p>
+        <textarea id="descripcion" name="descripcion" rows="5" minlength="20" aria-describedby="ayuda-descripcion" required></textarea>
+      </div>
+
+      <div class="botones">
         <button type="submit" class="btn btn-principal">Enviar incidencia</button>
         <button type="reset" class="btn btn-secundario">Limpiar</button>
-    </div>
-
+      </div>
 
     </form>
   </main>
-
 </div>
-
 
 </body>
 </html>
